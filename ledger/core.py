@@ -17,4 +17,6 @@ def total(entries: list[Entry]) -> float:
 def average_txn(entries: list[Entry]) -> float:
     """Mean transaction amount. An empty account averages to 0.0."""
     amounts = [e.amount for e in entries]
+    if not amounts:
+        return 0.0
     return sum(amounts) / len(amounts)
